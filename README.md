@@ -37,7 +37,7 @@ A smooth, interactive **global and local graph view** for **Logseq OG (Markdown/
 **From the Marketplace:** in Logseq OG, open **Plugins → Marketplace**, search for **"Obsidian-style Graph (OG)"** and click **Install**.
 
 **Manually:**
-1. Download the latest `logseq-obsidian-graph-og-vX.Y.Z.zip` from [Releases](https://github.com/Oyna64/logseq-obsidian-graph-og/releases) and unzip it.![Uploading Capture d'écran_20261229_182717.png…]()
+1. Download the latest `logseq-obsidian-graph-og-vX.Y.Z.zip` from [Releases](https://github.com/Oyna64/logseq-obsidian-graph-og/releases) and unzip it.
 
 2. In Logseq, enable **Settings → Advanced → Developer mode**.
 3. Open **Plugins → Load unpacked plugin** and select the unzipped folder.
