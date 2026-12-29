@@ -5,7 +5,8 @@ A smooth, interactive **global and local graph view** for **Logseq OG (Markdown/
 > This plugin is an **adaptation for Logseq OG** of [biel0091/logseq-obsidian-graph](https://github.com/biel0091/logseq-obsidian-graph) (MIT License, © biel0091). All credit for the original design and implementation goes to its author. See [Credits](#credits).
 
 <img width="3251" height="1946" alt="Capture d&#39;écran_20261229_182523" src="https://github.com/user-attachments/assets/671ec1b6-bc36-4190-a0a0-71b254e6494c" />
-<img width="3070" height="1898" alt="Capture d&#39;écran_20261229_182717" src="https://github.com/user-attachments/assets/60e02e09-b4e8-4ce0-9db0-03aa0ccdced7" />
+<img width="3240" height="1941" alt="Capture d&#39;écran_20261229_184035" src="https://github.com/user-attachments/assets/b9b613ce-82cd-43bd-9967-3b4a22eb0978" />
+
 
 
 
