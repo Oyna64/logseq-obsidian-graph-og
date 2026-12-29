@@ -1,0 +1,20 @@
+{
+  "name": "logseq-obsidian-graph-og",
+  "version": "1.0.1",
+  "main": "index.html",
+  "title": "Obsidian-style Graph (Logseq OG)",
+  "description": "Obsidian-style global and local graph for Logseq OG (Markdown version). Adapted from biel0091's logseq-obsidian-graph.",
+  "author": "[Votre nom]",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/[Votre-username]/logseq-obsidian-graph-og"
+  },
+  "logseq": {
+    "id": "logseq-obsidian-graph-og",
+    "title": "Obsidian-style Graph (OG)",
+    "icon": "./icon.svg",
+    "desc": "Smooth graph view for Logseq OG, inspired by Obsidian",
+    "repo": "[Votre-username]/logseq-obsidian-graph-og"
+  }
+}
