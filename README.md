@@ -1,84 +1,115 @@
-# Obsidian-style Graph pour Logseq OG (version Markdown)
+# Obsidian-style Graph for Logseq OG
 
-Extension **adaptée** du plugin [logseq-obsidian-graph](https://github.com/biel0091/logseq-obsidian-graph) original pour être compatible avec **Logseq OG 1.0** (version file-based/Markdown).
+A smooth, interactive **global and local graph view** for **Logseq OG (Markdown/file-based version)**, inspired by Obsidian's graph view.
 
-## ✨ Fonctionnalités
+> This plugin is an **adaptation for Logseq OG** of [biel0091/logseq-obsidian-graph](https://github.com/biel0091/logseq-obsidian-graph) (MIT License, © biel0091). All credit for the original design and implementation goes to its author. See [Credits](#credits).
 
-Toutes les fonctionnalités de la version originale sont préservées :
+![Global graph](screenshots/global-dark.png)
 
-- 🎨 **Physique fluide** : les pages s'étalent depuis le centre et se stabilisent naturellement
-- 🔍 **Mise en évidence des voisins** : survolez une page pour illuminer ses connexions
-- 📏 **Étiquettes par zoom** : les noms des pages apparaissent au fur et à mesure du zoom
-- 🌐 **Modes global et local** : voir tout, ou seulement une page et ses voisins (profondeur 1–5)
-- 📌 **Graphe local ancré** : ouvrez le graphe local à côté de votre note
-- 🎯 **Filtres** : recherche par nom ou `tag:nom`, afficher/masquer les tags, journaux, orphelines
-- 🎨 **Groupes de couleurs** : colorer les pages par nom ou tag (`tag:livre`, `tag:projet`, …)
-- ⚙️ **Forces ajustables** : centre, répulsion, force de lien et distance de lien
-- 🎬 **Animation de timeline** : regardez votre graphe grandir dans l'ordre de création des pages
-- 🌓 **Sensible au thème** : utilise les couleurs de thème de Logseq (clair ou sombre)
-- 🔄 **Mises à jour en direct** : le graphe ouvert se met à jour quand vous créez et liez des pages (via polling)
-- 🌍 **Anglais et Portugais** : suit la langue de Logseq
+## Features
 
-## 📋 Prérequis
+- **Smooth physics**: pages spread out from the center and settle naturally. Drag nodes around and the graph reacts.
+- **Neighbor highlighting**: hover a page to light up its connections and fade out the rest.
+- **Zoom-based labels**: page names fade in as you zoom, so big graphs stay readable.
+- **Global and local modes**: see everything, or only a page and its neighbors (depth 1–5).
+- **Docked local graph**: open the local graph next to your note. It follows you as you navigate.
+- **Filters**: search by name or `tag:name`, and show or hide tags, journals, orphans and properties.
+- **Color groups**: color pages by name or tag (`tag:book`, `tag:project`, …). Tags and journals get their own colors.
+- **Tunable forces**: center, repel, link force and link distance, with a "Restore defaults" button.
+- **Timeline animation**: watch your graph grow in the order pages were created.
+- **Theme aware**: uses your Logseq theme colors (light or dark).
+- **Live updates**: the open graph refreshes automatically as you create and link pages.
+- **Replaces the native graph** (optional): "Graph view" opens this graph instead.
+- **In-app help**: run *Obsidian-style Graph: help* from the command palette for a shortcuts overview.
+- **English and Portuguese**: follows your Logseq language.
 
-- **Logseq OG 1.0** ou supérieur (version Markdown/file-based)
-- ⚠️ **Non compatible** avec Logseq DB (version base de données)
+![Light theme](screenshots/global-light.png)
 
-## 🚀 Installation
+## Requirements
 
-### Méthode manuelle (Load unpacked plugin)
+- Logseq **OG version** (file-based / Markdown graphs), 1.0 or later.
+- ⚠️ **Not compatible** with Logseq DB (database graphs). For DB graphs, use the [original plugin](https://github.com/biel0091/logseq-obsidian-graph).
 
-1. Télécharger le dossier du plugin et le décompresser
-2. Dans Logseq, activer **Settings → Advanced → Developer mode**
-3. Ouvrir **Plugins → Load unpacked plugin** et sélectionner le dossier
+## Installation
 
-## 📖 Utilisation
+**From the Marketplace:** in Logseq OG, open **Plugins → Marketplace**, search for **"Obsidian-style Graph (OG)"** and click **Install**.
 
-Ouvrez le graphe par l'une de ces méthodes :
-- l'icône de graphe dans la barre d'outils supérieure
-- `g o` : graphe global
-- `g l` : graphe local de la page courante, ancré à côté de la note
-- la palette de commandes : *Obsidian-style Graph: global / local*
-- La vue **Graph** de Logseq elle-même, si "Open instead of the native graph" est activé (par défaut)
+**Manually:**
+1. Download the latest `logseq-obsidian-graph-og-vX.Y.Z.zip` from [Releases](https://github.com/Oyna64/logseq-obsidian-graph-og/releases) and unzip it.
+2. In Logseq, enable **Settings → Advanced → Developer mode**.
+3. Open **Plugins → Load unpacked plugin** and select the unzipped folder.
 
-| Action | Résultat |
+## Usage
+
+Open the graph by any of these:
+- the graph icon in the top toolbar
+- `g o`: global graph
+- `g l`: local graph of the current page, docked next to the note
+- the command palette: *Obsidian-style Graph: global / local / help*
+- Logseq's own **Graph view**, if "Open instead of the native graph" is on (default)
+
+| Action | What it does |
 |---|---|
-| Cliquer sur un nœud | Ouvrir la page |
-| Shift/Ctrl + cliquer | Ouvrir la page dans la barre latérale droite |
-| Clic droit sur un nœud | Afficher son graphe local |
-| Faire glisser un nœud | Déplacer le nœud |
-| Molette / faire glisser l'arrière-plan | Zoom / déplacement |
-| `F` | Ajuster tout le graphe à l'écran |
-| `R` | Recharger les données |
-| `/` ou `Ctrl+F` | Rechercher |
-| `Esc` | Fermer |
+| Click a node | Open the page |
+| Shift/Ctrl + click | Open the page in the right sidebar |
+| Right-click a node | Show its local graph |
+| Drag a node | Move it |
+| Scroll / drag background | Zoom / pan |
+| `F` | Fit the whole graph on screen |
+| `R` | Reload data |
+| `/` or `Ctrl+F` | Search |
+| `Esc` | Close |
 
-Tous les paramètres (filtres, groupes, affichage, forces) sont dans le panneau ⚙ et sont sauvegardés automatiquement.
+All settings (filters, groups, display, forces) are in the ⚙ panel and are saved automatically.
 
-## 🔧 Différences avec la version DB
+## Differences from the DB version
 
-| Fonctionnalité | Version DB (originale) | Version OG (adaptée) |
+Logseq OG does not expose the same real-time database API, so a few things work slightly differently:
+
+| Feature | DB version (original) | OG version (this plugin) |
 |---|---|---|
-| Chargement des données | `logseq.DB.datascriptQuery` | ✅ Identique (compatible) |
-| Mises à jour en direct | `logseq.DB.onChanged` (événements natifs) | ⚠️ Polling toutes les 3 secondes |
-| Détection des modifications | Instantanée | Légère latence (3s) |
-| Performance | Optimale | Bonne (polling raisonnable) |
-| UUID des pages | `:block/uuid` | ⚠️ Utilisation de `:block/name` (pas d'UUID dans OG) |
-| Propriétés logseq.property/* | Disponibles | ⚠️ Non disponibles dans OG |
+| Live updates | `logseq.DB.onChanged` (instant) | Polling every 3 seconds |
+| Update latency | Instant | Up to 3 s |
+| Page identity | UUID (`:block/uuid`) | Page name (`:block/name`) |
+| DB properties | `logseq.property/*` available | Not available in file-based graphs |
 
-**Note** : La version OG utilise un système de polling pour détecter les changements dans le graphe, car Logseq OG n'expose pas d'événement `onChanged` natif. Cela introduit une latence de quelques secondes, mais reste tout à fait utilisable.
+Everything else (physics, filters, groups, forces, themes, docking, timeline) behaves the same.
 
-## 🙏 Crédits
+## Credits
 
-- Plugin original : [biel0091/logseq-obsidian-graph](https://github.com/biel0091/logseq-obsidian-graph) (MIT License)
-- Graph rendering : [force-graph](https://github.com/vasturiano/force-graph) by Vasco Asturiano (MIT)
-- Inspiré par la vue graphe d'[Obsidian](https://obsidian.md)
-- Ce projet n'est pas affilié à Logseq ou Obsidian
+- **Original plugin and idea**: [biel0091/logseq-obsidian-graph](https://github.com/biel0091/logseq-obsidian-graph) — adapted here for Logseq OG. Original author: [biel0091](https://github.com/biel0091), MIT License.
+- Graph rendering: [force-graph](https://github.com/vasturiano/force-graph) by Vasco Asturiano (MIT)
+- Inspired by the graph view of [Obsidian](https://obsidian.md). This project is not affiliated with Obsidian or Logseq.
+- See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## 📄 Licence
+## License
 
-MIT License - voir le fichier [LICENSE](LICENSE) pour plus de détails
+[MIT](LICENSE)
 
-## 🐛 Signaler un bug
+Bug reports and ideas are welcome in [Issues](https://github.com/Oyna64/logseq-obsidian-graph-og/issues). A ⭐ on GitHub helps a lot!
 
-Les rapports de bugs et suggestions sont les bienvenus dans les [Issues](https://github.com/votre-username/logseq-obsidian-graph-og/issues).
+---
+
+## Français
+
+Un **graphe global et local** fluide et interactif pour **Logseq OG (version Markdown)**, inspiré de la vue graphe d'Obsidian.
+
+> Adaptation pour Logseq OG du plugin [biel0091/logseq-obsidian-graph](https://github.com/biel0091/logseq-obsidian-graph) (MIT, © biel0091), dont tout le mérite revient à son auteur.
+
+**Fonctionnalités**
+- Physique fluide : les pages s'étalent depuis le centre et se stabilisent. Glissez les nœuds, le graphe réagit.
+- Mise en évidence des voisins au survol ; étiquettes par zoom.
+- Modes global et local (profondeur 1–5), graphe local ancré à côté de la note.
+- Filtres : recherche par nom ou `tag:nom`, afficher/masquer tags, journaux, orphelines, propriétés.
+- Groupes de couleurs par nom ou tag ; forces ajustables ; animation de timeline ; sensible au thème.
+- Mises à jour automatiques (rafraîchissement toutes les 3 s).
+- Remplace le graphe natif (option activable).
+- Aide intégrée : palette de commandes → *Obsidian-style Graph: help* (`g h`).
+
+**Prérequis** : Logseq **OG** 1.0+ (version Markdown). ⚠️ Non compatible avec Logseq DB.
+
+**Installation** : **Plugins → Marketplace**, cherchez **"Obsidian-style Graph (OG)"** et cliquez sur **Install**, ou chargez le dossier décompressé via **Plugins → Load unpacked plugin**.
+
+**Raccourcis** : `g o` graphe global · `g l` graphe local · `g h` aide · clic ouvre la page · Shift/Ctrl+clic barre latérale · clic droit graphe local · `F` ajuster · `R` recharger · `/` recherche · `Esc` fermer.
+
+📖 [Récapitulatif complet des fonctionnalités](AIDE.md)
