@@ -4,6 +4,11 @@ A smooth, interactive **global and local graph view** for **Logseq OG (Markdown/
 
 > This plugin is an **adaptation for Logseq OG** of [biel0091/logseq-obsidian-graph](https://github.com/biel0091/logseq-obsidian-graph) (MIT License, © biel0091). All credit for the original design and implementation goes to its author. See [Credits](#credits).
 
+<img width="3251" height="1946" alt="Capture d&#39;écran_20261229_182523" src="https://github.com/user-attachments/assets/671ec1b6-bc36-4190-a0a0-71b254e6494c" />
+<img width="3070" height="1898" alt="Capture d&#39;écran_20261229_182717" src="https://github.com/user-attachments/assets/60e02e09-b4e8-4ce0-9db0-03aa0ccdced7" />
+
+
+
 ## Features
 
 - **Smooth physics**: pages spread out from the center and settle naturally. Drag nodes around and the graph reacts.
@@ -31,7 +36,8 @@ A smooth, interactive **global and local graph view** for **Logseq OG (Markdown/
 **From the Marketplace:** in Logseq OG, open **Plugins → Marketplace**, search for **"Obsidian-style Graph (OG)"** and click **Install**.
 
 **Manually:**
-1. Download the latest `logseq-obsidian-graph-og-vX.Y.Z.zip` from [Releases](https://github.com/Oyna64/logseq-obsidian-graph-og/releases) and unzip it.
+1. Download the latest `logseq-obsidian-graph-og-vX.Y.Z.zip` from [Releases](https://github.com/Oyna64/logseq-obsidian-graph-og/releases) and unzip it.![Uploading Capture d'écran_20261229_182717.png…]()
+
 2. In Logseq, enable **Settings → Advanced → Developer mode**.
 3. Open **Plugins → Load unpacked plugin** and select the unzipped folder.
 
