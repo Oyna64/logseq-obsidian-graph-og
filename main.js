@@ -25,6 +25,7 @@
       title: 'Obsidian-style Graph',
       cmdGlobal: 'Obsidian-style Graph: global',
       cmdLocal: 'Obsidian-style Graph: local (current page)',
+      cmdHelp: 'Obsidian-style Graph: help / shortcuts',
       close: 'Close (Esc)',
       depth: 'Depth',
       dock: 'Dock next to the note',
@@ -71,6 +72,7 @@
       title: 'Grafo estilo Obsidian',
       cmdGlobal: 'Grafo estilo Obsidian: global',
       cmdLocal: 'Grafo estilo Obsidian: local (página atual)',
+      cmdHelp: 'Grafo estilo Obsidian: ajuda / atalhos',
       close: 'Fechar (Esc)',
       depth: 'Profundidade',
       dock: 'Encaixar ao lado da nota',
@@ -865,6 +867,42 @@
     if (id != null && id !== centerId) openLocal(id);
   }
 
+  // ---------- help / shortcuts viewer ----------
+  function showHelp() {
+    const helpLines = [
+      t('title') + ' — Logseq OG',
+      '',
+      'OPEN / OUVRIR',
+      '  Toolbar graph icon / Icône graphe',
+      '  Command palette: "Obsidian-style Graph: global / local"',
+      '  Shortcuts: g o (global), g l (local) · Help via command palette',
+      '',
+      'NAVIGATE / NAVIGUER',
+      '  Click node: open page / Cliquer: ouvrir page',
+      '  Shift/Ctrl+click: open in sidebar / barre latérale',
+      '  Right-click node: local graph / Clic droit: graphe local',
+      '  Drag node: move / Faire glisser: déplacer',
+      '  Scroll: zoom · Drag background: pan',
+      '',
+      'KEYS IN GRAPH / TOUCHES DANS LE GRAPHE',
+      '  F: fit all · R: reload · / or Ctrl+F: search · Esc: close',
+      '',
+      'SETTINGS / RÉGLAGES (gear icon)',
+      '  Filters: tags, journals, orphans, properties',
+      '  Color groups: name or tag:name',
+      '  Forces: center, repel, link, distance',
+      '  Display: arrows, node size, link width, text fade',
+      '',
+      'Adapted from biel0091/logseq-obsidian-graph (MIT)',
+    ].join('\n');
+
+    try {
+      logseq.UI.showMsg(helpLines, 'info', { timeout: 8000 });
+    } catch (e) {
+      alert(helpLines);
+    }
+  }
+
   function showMsg(text) {
     const m = $('msg');
     if (!text) { m.classList.add('hidden'); return; }
@@ -1126,9 +1164,22 @@
       { key: 'og-open-global', label: t('cmdGlobal'), keybinding: { binding: 'g o', mode: 'non-editing' } },
       () => open('global'),
     );
+    // Note: the 'g l' binding may conflict with Logseq OG built-in shortcuts.
+    // The command still works from the command palette; conflicts are non-fatal.
+    try {
+      logseq.App.registerCommandPalette(
+        { key: 'og-open-local', label: t('cmdLocal'), keybinding: { binding: 'g l', mode: 'non-editing' } },
+        async () => openDocked(await currentPageId()),
+      );
+    } catch (e) {
+      console.warn(PID, "'g l' shortcut conflict (using command palette instead)", e);
+    }
+
+    // Help command: shows all shortcuts and features
+    // No keybinding: 'g h' conflicts with Logseq's built-in 'go/home' (g h) shortcut
     logseq.App.registerCommandPalette(
-      { key: 'og-open-local', label: t('cmdLocal'), keybinding: { binding: 'g l', mode: 'non-editing' } },
-      async () => openDocked(await currentPageId()),
+      { key: 'og-help', label: t('cmdHelp') },
+      () => showHelp(),
     );
 
     try {
