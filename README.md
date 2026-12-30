@@ -69,14 +69,7 @@ All settings (filters, groups, display, forces) are in the ⚙ panel and are sav
 
 Logseq OG does not expose the same real-time database API, so a few things work slightly differently:
 
-| Feature | DB version (original) | OG version (this plugin) |
-|---|---|---|
-| Live updates | `logseq.DB.onChanged` (instant) | Polling every 3 seconds |
-| Update latency | Instant | Up to 3 s |
-| Page identity | UUID (`:block/uuid`) | Page name (`:block/name`) |
-| DB properties | `logseq.property/*` available | Not available in file-based graphs |
-
-Everything else (physics, filters, groups, forces, themes, docking, timeline) behaves the same.
+---
 
 ## Credits
 
@@ -114,5 +107,3 @@ Un **graphe global et local** fluide et interactif pour **Logseq OG (version Mar
 **Installation** : **Plugins → Marketplace**, cherchez **"Obsidian-style Graph (OG)"** et cliquez sur **Install**, ou chargez le dossier décompressé via **Plugins → Load unpacked plugin**.
 
 **Raccourcis** : `g o` graphe global · `g l` graphe local · `g h` aide · clic ouvre la page · Shift/Ctrl+clic barre latérale · clic droit graphe local · `F` ajuster · `R` recharger · `/` recherche · `Esc` fermer.
-
-📖 [Récapitulatif complet des fonctionnalités](AIDE.md)
