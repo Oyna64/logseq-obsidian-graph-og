@@ -11,7 +11,7 @@
  * - Adapted datascript queries for Logseq OG schema
  * 
  * Copyright (c) 2026 biel0091 (original plugin)
- * Copyright (c) 2026 [Votre nom] (Logseq OG adaptation)
+ * Copyright (c) 2026 Oyna64 (Logseq OG adaptation)
  * Licensed under MIT License
  */
 (function () {
@@ -45,6 +45,7 @@
       tags: 'Tags',
       journals: 'Journals',
       orphans: 'Orphans (no links)',
+      hierarchy: 'Page hierarchy (Parent/Child)',
       props: 'Properties',
       internal: 'Logseq internal pages',
       groups: 'Groups',
@@ -92,6 +93,7 @@
       tags: 'Tags',
       journals: 'Diários',
       orphans: 'Órfãs (sem ligações)',
+      hierarchy: 'Hierarquia de páginas (Pai/Filho)',
       props: 'Propriedades',
       internal: 'Páginas internas do Logseq',
       groups: 'Grupos',
@@ -141,6 +143,7 @@
     showOrphans: true,
     showInternal: false,
     showProps: false,
+    showHierarchy: true,
     // grupos
     colorByKind: true,
     groups: [],
@@ -258,6 +261,8 @@
       node: mix(bg, fgc, dark ? 0.8 : 0.6),
       link: mix(bg, fgc, 0.5),
       linkAlpha: dark ? 0.32 : 0.35,
+      hier: dark ? [150, 190, 255] : [70, 110, 200],
+      hierAlpha: dark ? 0.75 : 0.7,
       tag: dark ? [122, 190, 140] : [56, 142, 84],
       journal: dark ? [110, 150, 200] : [52, 110, 180],
     };
@@ -394,10 +399,65 @@
     return p.title.toLowerCase().includes(term);
   }
 
+  // ---------- hiérarchie de noms de page (Parent/Enfant) ----------
+  // Construite à partir des titres dans buildData() (pas loadData) :
+  // les nœuds virtuels sont donc recalculés à chaque rendu et n'écrasent
+  // jamais le cache de positions.
+  const HIER_LIMIT = 1500; // au-delà, la hiérarchie est désactivée pour éviter la saturation
+  function buildHier() {
+    const res = { nodes: new Map(), links: [] };
+    if (!RAW || !S.showHierarchy) return res;
+    const titles = []; // [page ou null, titre] ; page = présente dans le graphe
+    for (const p of RAW.pages.values()) {
+      if (p.virtual || p.hidden || !p.title.includes('/')) continue;
+      titles.push([p, p.title]);
+    }
+    if (!titles.length || titles.length > HIER_LIMIT) return res;
+    const byTitle = new Map(); // titre (exact) -> page ou undefined
+    for (const p of RAW.pages.values()) {
+      if (!p.virtual && byTitle.has(p.title)) continue; // la 1re page gagne (masquage doublon)
+      byTitle.set(p.title, p);
+    }
+    const nodeOf = (title) => {
+      const real = byTitle.get(title);
+      if (real) return real;
+      let vn = res.nodes.get(title);
+      if (!vn) {
+        vn = {
+          id: 'hier:' + title, title, uuid: null, ident: null, tags: [], tagTitles: [], created: 0,
+          journal: false, builtin: false, hidden: false, isTag: false, isProperty: false,
+          internal: false, virtual: true,
+        };
+        res.nodes.set(title, vn);
+      }
+      return vn;
+    };
+    const seen = new Set();
+    for (const [page, title] of titles) {
+      const parts = title.split('/');
+      for (let i = 1; i < parts.length; i++) {
+        // Chaîne uniquement : chaque niveau ne se lie qu'à son parent
+        // immédiat (A/B/C → A→A/B puis A/B→A/B/C, jamais A→A/B/C direct).
+        const parentTitle = parts.slice(0, i).join('/');
+        const childTitle = parts.slice(0, i + 1).join('/');
+        const parent = nodeOf(parentTitle);
+        const child = i + 1 === parts.length ? page : nodeOf(childTitle);
+        const k = String(parent.id) + '>' + String(child.id);
+        if (seen.has(k)) continue;
+        seen.add(k);
+        res.links.push({ a: parent.id, b: child.id, type: 'hier' });
+      }
+    }
+    return res;
+  }
+
   function buildData() {
     if (!RAW) return { nodes: [], links: [] };
     const P = RAW.pages;
     const term = (S.search || '').trim().toLowerCase();
+
+    // hiérarchie de noms (Parent/Enfant) — recalculée à chaque rendu
+    const hier = buildHier();
 
     let vis = new Set();
     for (const p of P.values()) {
@@ -405,7 +465,38 @@
     }
     if (mode === 'local' && centerId != null && P.has(centerId)) vis.add(centerId);
 
-    let edges = RAW.edges.filter((e) => vis.has(e.a) && vis.has(e.b) && (S.showTags || e.type !== 'tag'));
+    // Graphe local : toujours inclure les parents hiérarchiques et la fratrie
+    if (mode === 'local' && centerId != null && S.showHierarchy) {
+      const cp = P.get(centerId);
+      if (cp && !cp.virtual) {
+        const parts = cp.title.split('/');
+        for (let i = 1; i < parts.length; i++) {
+          // le parent (Page1) et tous les nœuds partageant ce préfixe (fratrie)
+          const prefix = parts.slice(0, i).join('/');
+          for (const q of P.values()) {
+            if (!q.virtual && q.id !== centerId && q.title.startsWith(prefix + '/')) {
+              if (nodeVisible(q)) vis.add(q.id);
+            }
+          }
+        }
+      }
+    }
+
+    let edges = RAW.edges
+      .filter((e) => vis.has(e.a) && vis.has(e.b) && (S.showTags || e.type !== 'tag'))
+      .concat(hier.links);
+    // Nœuds virtuels / ancêtres : visibles si l'un de leurs liens
+    // hiérarchiques est visible. Itération jusqu'à stabilisation, car
+    // avec une chaîne (A→A/B→A/B/C), l'ancêtre le plus haut n'est
+    // atteignable qu'après plusieurs passages.
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const e of hier.links) {
+        if (vis.has(e.a) && !vis.has(e.b)) { vis.add(e.b); changed = true; }
+        if (vis.has(e.b) && !vis.has(e.a)) { vis.add(e.a); changed = true; }
+      }
+    }
 
     if (mode === 'local' && centerId != null) {
       const adj = new Map();
@@ -421,6 +512,29 @@
         const next = [];
         for (const id of frontier) for (const n of adj.get(id) || []) if (!keep.has(n)) { keep.add(n); next.push(n); }
         frontier = next;
+      }
+      // Hiérarchie : la chaîne d'ancêtres complète et les frères/sœurs
+      // directs sont toujours inclus, indépendamment de la profondeur.
+      if (S.showHierarchy && P.get(centerId) && !P.get(centerId).virtual) {
+        const ancestors = [];
+        let cur = centerId;
+        const seenAnc = new Set([cur]);
+        // Remonte la chaîne un cran à la fois (les liens sont en chaîne)
+        while (true) {
+          const up = hier.links.find((e) => e.b === cur && !seenAnc.has(e.a));
+          if (!up) break;
+          ancestors.push(up.a); seenAnc.add(up.a); cur = up.a;
+        }
+        for (const aid of ancestors) keep.add(aid);
+        for (const aid of ancestors) {
+          const atitle = aid.startsWith('hier:') ? aid.slice(5) : (P.get(aid) || {}).title;
+          if (!atitle) continue;
+          for (const q of P.values()) {
+            if (q.virtual || q.id === centerId || !q.title.startsWith(atitle + '/')) continue;
+            if (q.title.slice(atitle.length + 1).includes('/')) continue; // frères/sœurs directs seulement
+            if (nodeVisible(q)) keep.add(q.id);
+          }
+        }
       }
       vis = keep;
       edges = edges.filter((e) => vis.has(e.a) && vis.has(e.b));
@@ -455,6 +569,20 @@
       }
       n.p = p;
       n.deg = deg.get(id) || 0;
+      nodes.push(n);
+    }
+    // nœuds virtuels hiérarchiques (parents qui n'existent pas dans le graphe)
+    for (const vp of hier.nodes.values()) {
+      if (!vis.has(vp.id)) continue;
+      let n = nodeCache.get(vp.id);
+      if (!n) {
+        n = { id: vp.id, virtual: true };
+        nodeCache.set(vp.id, n);
+        fresh.push(n);
+      }
+      n.virtual = true;
+      n.p = vp;
+      n.deg = deg.get(vp.id) || 0;
       nodes.push(n);
     }
     // páginas novas nascem perto de um vizinho que já está na tela
@@ -554,11 +682,18 @@
   }
 
   function linkColor(l) {
+    if (l.type === 'hier') {
+      // liens hiérarchiques : tirets plus marqués (bleu, opacity plus élevée)
+      const a = C.hierAlpha * (activeSet() ? (activeSet().has(hoverId(l.source)) || activeSet().has(hoverId(l.target)) ? 1 : 0.25) : 1);
+      return rgba(C.hier, a);
+    }
     if (isHoverLink(l)) return rgba(mix(C.link, C.accent, fade), C.linkAlpha + (0.9 - C.linkAlpha) * fade);
     const set = activeSet();
     const a = set ? C.linkAlpha * (1 - 0.8 * fade) : C.linkAlpha;
     return rgba(C.link, a);
   }
+
+  function hoverId(x) { return typeof x === 'object' ? x.id : x; }
 
   function setHover(n) {
     if (n === hover) return;
@@ -650,8 +785,13 @@
         ctx.arc(n.x, n.y, radius(n) + 3, 0, 2 * Math.PI);
         ctx.fill();
       })
+    // liens hiérarchiques en pointillé (tirets longs + épaisseur accrue)
+      .linkLineDash((l) => (l.type === 'hier' && S.showHierarchy ? [8, 5] : null))
       .linkColor(linkColor)
-      .linkWidth((l) => S.linkWidth * (isHoverLink(l) ? 1 + 0.8 * fade : 1))
+      .linkWidth((l) => {
+        const base = l.type === 'hier' ? S.linkWidth * 1.6 : S.linkWidth;
+        return base * (isHoverLink(l) ? 1 + 0.8 * fade : 1);
+      })
       .linkDirectionalArrowLength(() => (S.arrows ? 3.5 : 0))
       .linkDirectionalArrowRelPos(1)
       .linkDirectionalArrowColor(linkColor)
@@ -789,6 +929,11 @@
   async function onNodeClick(n, ev) {
     const p = n.p;
     try {
+      if (p.virtual) {
+        // nœud virtuel (parent hiérarchique inexistant) : ouvrir sans créer
+        await logseq.App.pushState('page', { name: p.title });
+        return;
+      }
       if (!docked && ev && (ev.shiftKey || ev.ctrlKey || ev.metaKey)) {
         // Utiliser le nom de page au lieu de uuid (pas de uuid dans OG)
         await logseq.Editor.openInRightSidebar(p.title);
@@ -1037,6 +1182,7 @@
       toggleRow(t('tags'), 'showTags', rebuild),
       toggleRow(t('journals'), 'showJournals', rebuild),
       toggleRow(t('orphans'), 'showOrphans', rebuild),
+      toggleRow(t('hierarchy'), 'showHierarchy', rebuild),
       toggleRow(t('props'), 'showProps', rebuild),
       toggleRow(t('internal'), 'showInternal', rebuild),
     ]));

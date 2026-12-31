@@ -1,6 +1,6 @@
 {
   "name": "logseq-obsidian-graph-og",
-  "version": "1.0.5",
+  "version": "1.0.8",
   "main": "index.html",
   "title": "Obsidian-style Graph (Logseq OG)",
   "description": "Obsidian-style global and local graph for Logseq OG (Markdown version). Adapted from biel0091's logseq-obsidian-graph.",

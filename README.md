@@ -4,11 +4,7 @@ A smooth, interactive **global and local graph view** for **Logseq OG (Markdown/
 
 > This plugin is an **adaptation for Logseq OG** of [biel0091/logseq-obsidian-graph](https://github.com/biel0091/logseq-obsidian-graph) (MIT License, © biel0091). All credit for the original design and implementation goes to its author. See [Credits](#credits).
 
-<img width="3251" height="1946" alt="Capture d&#39;écran_20261229_182523" src="https://github.com/user-attachments/assets/671ec1b6-bc36-4190-a0a0-71b254e6494c" />
-<img width="3240" height="1941" alt="Capture d&#39;écran_20261229_184035" src="https://github.com/user-attachments/assets/b9b613ce-82cd-43bd-9967-3b4a22eb0978" />
-
-
-
+![Global graph](screenshots/global-dark.png)
 
 ## Features
 
@@ -18,6 +14,7 @@ A smooth, interactive **global and local graph view** for **Logseq OG (Markdown/
 - **Global and local modes**: see everything, or only a page and its neighbors (depth 1–5).
 - **Docked local graph**: open the local graph next to your note. It follows you as you navigate.
 - **Filters**: search by name or `tag:name`, and show or hide tags, journals, orphans and properties.
+- **Page hierarchy**: pages named `Parent/Child` are linked to their parent with a **dashed blue link**; virtual nodes are created for missing parents; the local graph always includes the parent and its siblings. Toggleable in the ⚙ filters panel; auto-disabled above 1500 hierarchical pages to keep the global graph stable.
 - **Color groups**: color pages by name or tag (`tag:book`, `tag:project`, …). Tags and journals get their own colors.
 - **Tunable forces**: center, repel, link force and link distance, with a "Restore defaults" button.
 - **Timeline animation**: watch your graph grow in the order pages were created.
@@ -26,6 +23,8 @@ A smooth, interactive **global and local graph view** for **Logseq OG (Markdown/
 - **Replaces the native graph** (optional): "Graph view" opens this graph instead.
 - **In-app help**: run *Obsidian-style Graph: help* from the command palette for a shortcuts overview.
 - **English and Portuguese**: follows your Logseq language.
+
+![Light theme](screenshots/global-light.png)
 
 ## Requirements
 
@@ -38,7 +37,6 @@ A smooth, interactive **global and local graph view** for **Logseq OG (Markdown/
 
 **Manually:**
 1. Download the latest `logseq-obsidian-graph-og-vX.Y.Z.zip` from [Releases](https://github.com/Oyna64/logseq-obsidian-graph-og/releases) and unzip it.
-
 2. In Logseq, enable **Settings → Advanced → Developer mode**.
 3. Open **Plugins → Load unpacked plugin** and select the unzipped folder.
 
@@ -69,7 +67,14 @@ All settings (filters, groups, display, forces) are in the ⚙ panel and are sav
 
 Logseq OG does not expose the same real-time database API, so a few things work slightly differently:
 
----
+| Feature | DB version (original) | OG version (this plugin) |
+|---|---|---|
+| Live updates | `logseq.DB.onChanged` (instant) | Polling every 3 seconds |
+| Update latency | Instant | Up to 3 s |
+| Page identity | UUID (`:block/uuid`) | Page name (`:block/name`) |
+| DB properties | `logseq.property/*` available | Not available in file-based graphs |
+
+Everything else (physics, filters, groups, forces, themes, docking, timeline) behaves the same.
 
 ## Credits
 
@@ -97,13 +102,16 @@ Un **graphe global et local** fluide et interactif pour **Logseq OG (version Mar
 - Mise en évidence des voisins au survol ; étiquettes par zoom.
 - Modes global et local (profondeur 1–5), graphe local ancré à côté de la note.
 - Filtres : recherche par nom ou `tag:nom`, afficher/masquer tags, journaux, orphelines, propriétés.
+- Hiérarchie des pages : les pages `Parent/Enfant` sont reliées par un **lien en pointillé bleu** formant une **chaîne** (chaque niveau ne se lie qu'à son parent immédiat : `A/B/C` → `A→A/B→A/B/C`, jamais de lien direct `A→A/B/C`) ; nœuds virtuels pour les parents inexistants ; le graphe local inclut toujours la chaîne d'ancêtres complète et la fratrie ; désactivable dans ⚙ ; désactivée automatiquement au-delà de 1500 pages hiérarchiques.
 - Groupes de couleurs par nom ou tag ; forces ajustables ; animation de timeline ; sensible au thème.
 - Mises à jour automatiques (rafraîchissement toutes les 3 s).
 - Remplace le graphe natif (option activable).
-- Aide intégrée : palette de commandes → *Obsidian-style Graph: help* (`g h`).
+- Aide intégrée : palette de commandes → *Obsidian-style Graph: help / shortcuts*.
 
 **Prérequis** : Logseq **OG** 1.0+ (version Markdown). ⚠️ Non compatible avec Logseq DB.
 
 **Installation** : **Plugins → Marketplace**, cherchez **"Obsidian-style Graph (OG)"** et cliquez sur **Install**, ou chargez le dossier décompressé via **Plugins → Load unpacked plugin**.
 
-**Raccourcis** : `g o` graphe global · `g l` graphe local · `g h` aide · clic ouvre la page · Shift/Ctrl+clic barre latérale · clic droit graphe local · `F` ajuster · `R` recharger · `/` recherche · `Esc` fermer.
+**Raccourcis** : `g o` graphe global · `g l` graphe local · aide via la palette de commandes (Ctrl+K) · clic ouvre la page · Shift/Ctrl+clic barre latérale · clic droit graphe local · `F` ajuster · `R` recharger · `/` recherche · `Esc` fermer.
+
+📖 [Récapitulatif complet des fonctionnalités](AIDE.md)

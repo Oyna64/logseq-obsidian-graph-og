@@ -44,7 +44,7 @@ git init
 git add .
 git commit -m "Initial release v1.0.1"
 git branch -M main
-git remote add origin https://github.com/[Votre-username]/logseq-obsidian-graph-og.git
+git remote add origin https://github.com/Oyna64/logseq-obsidian-graph-og.git
 git push -u origin main
 ```
 
@@ -99,9 +99,9 @@ Original author: biel0091
 {
   "title": "Obsidian-style Graph (OG)",
   "description": "Smooth, interactive global and local graph view for Logseq OG (Markdown version), inspired by Obsidian's graph view.",
-  "author": "[Votre nom]",
-  "repo": "[Votre-username]/logseq-obsidian-graph-og",
-  "icon": "https://raw.githubusercontent.com/[Votre-username]/logseq-obsidian-graph-og/main/icon.svg",
+  "author": "Oyna64",
+  "repo": "Oyna64/logseq-obsidian-graph-og",
+  "icon": "https://raw.githubusercontent.com/Oyna64/logseq-obsidian-graph-og/main/icon.svg",
   "theme": false,
   "web": false,
   "effect": false,
@@ -123,7 +123,7 @@ Original author: biel0091
 ```markdown
 ## Plugin submission: logseq-obsidian-graph-og
 
-**Repository**: https://github.com/[Votre-username]/logseq-obsidian-graph-og
+**Repository**: https://github.com/Oyna64/logseq-obsidian-graph-og
 
 **Description**: Obsidian-style graph view for Logseq OG (Markdown version). Adapted from biel0091's plugin with compatibility modifications.
 

@@ -1,9 +1,9 @@
 {
   "title": "Obsidian-style Graph (OG)",
   "description": "Smooth, interactive global and local graph view for Logseq OG (Markdown version), inspired by Obsidian's graph view. Adapted from biel0091's plugin.",
-  "author": "[Votre nom GitHub]",
-  "repo": "[Votre-username]/logseq-obsidian-graph-og",
-  "icon": "https://raw.githubusercontent.com/[Votre-username]/logseq-obsidian-graph-og/main/icon.svg",
+  "author": "Oyna64",
+  "repo": "Oyna64/logseq-obsidian-graph-og",
+  "icon": "https://raw.githubusercontent.com/Oyna64/logseq-obsidian-graph-og/main/icon.svg",
   "theme": false,
   "web": false,
   "effect": false,
