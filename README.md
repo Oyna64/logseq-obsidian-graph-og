@@ -6,7 +6,8 @@ A smooth, interactive **global and local graph view** for **Logseq OG (Markdown/
 
 > This plugin is an **adaptation for Logseq OG** of [biel0091/logseq-obsidian-graph](https://github.com/biel0091/logseq-obsidian-graph) (MIT License, © biel0091). All credit for the original design and implementation goes to its author. See [Credits](#credits).
 
-![Global graph](screenshots/global-dark.png)
+<img width="3240" height="1941" alt="Capture d&#39;écran_20261229_184035" src="https://github.com/user-attachments/assets/00cede2b-44ba-43d5-b81c-9a66dc004594" />
+<img width="3070" height="1898" alt="Capture d&#39;écran_20261229_182717" src="https://github.com/user-attachments/assets/e2b0bb5e-1259-45b0-9d0c-964fa9b012b7" />
 
 ## Features
 
@@ -25,8 +26,6 @@ A smooth, interactive **global and local graph view** for **Logseq OG (Markdown/
 - **Replaces the native graph** (optional): "Graph view" opens this graph instead.
 - **In-app help**: run *Obsidian-style Graph: help* from the command palette for a shortcuts overview.
 - **English and Portuguese**: follows your Logseq language.
-
-![Light theme](screenshots/global-light.png)
 
 ## Requirements
 
