@@ -1,5 +1,7 @@
 # Obsidian-style Graph for Logseq OG
 
+![Version](https://img.shields.io/github/v/release/Oyna64/logseq-obsidian-graph-og?label=version)
+
 A smooth, interactive **global and local graph view** for **Logseq OG (Markdown/file-based version)**, inspired by Obsidian's graph view.
 
 > This plugin is an **adaptation for Logseq OG** of [biel0091/logseq-obsidian-graph](https://github.com/biel0091/logseq-obsidian-graph) (MIT License, © biel0091). All credit for the original design and implementation goes to its author. See [Credits](#credits).
@@ -14,7 +16,7 @@ A smooth, interactive **global and local graph view** for **Logseq OG (Markdown/
 - **Global and local modes**: see everything, or only a page and its neighbors (depth 1–5).
 - **Docked local graph**: open the local graph next to your note. It follows you as you navigate.
 - **Filters**: search by name or `tag:name`, and show or hide tags, journals, orphans and properties.
-- **Page hierarchy**: pages named `Parent/Child` are linked to their parent with a **dashed blue link**; virtual nodes are created for missing parents; the local graph always includes the parent and its siblings. Toggleable in the ⚙ filters panel; auto-disabled above 1500 hierarchical pages to keep the global graph stable.
+- **Page hierarchy** *(since v1.0.8)*: pages named `Parent/Child` are linked to their parent with a **dashed blue link**; virtual nodes are created for missing parents; the local graph always includes the parent and its siblings. Toggleable in the ⚙ filters panel; auto-disabled above 1500 hierarchical pages to keep the global graph stable.
 - **Color groups**: color pages by name or tag (`tag:book`, `tag:project`, …). Tags and journals get their own colors.
 - **Tunable forces**: center, repel, link force and link distance, with a "Restore defaults" button.
 - **Timeline animation**: watch your graph grow in the order pages were created.
@@ -102,7 +104,7 @@ Un **graphe global et local** fluide et interactif pour **Logseq OG (version Mar
 - Mise en évidence des voisins au survol ; étiquettes par zoom.
 - Modes global et local (profondeur 1–5), graphe local ancré à côté de la note.
 - Filtres : recherche par nom ou `tag:nom`, afficher/masquer tags, journaux, orphelines, propriétés.
-- Hiérarchie des pages : les pages `Parent/Enfant` sont reliées par un **lien en pointillé bleu** formant une **chaîne** (chaque niveau ne se lie qu'à son parent immédiat : `A/B/C` → `A→A/B→A/B/C`, jamais de lien direct `A→A/B/C`) ; nœuds virtuels pour les parents inexistants ; le graphe local inclut toujours la chaîne d'ancêtres complète et la fratrie ; désactivable dans ⚙ ; désactivée automatiquement au-delà de 1500 pages hiérarchiques.
+- **Nouveauté v1.0.8 — Hiérarchie des pages** : les pages `Parent/Enfant` sont reliées par un **lien en pointillé bleu** formant une **chaîne** (chaque niveau ne se lie qu'à son parent immédiat : `A/B/C` → `A→A/B→A/B/C`, jamais de lien direct `A→A/B/C`) ; nœuds virtuels pour les parents inexistants ; le graphe local inclut toujours la chaîne d'ancêtres complète et la fratrie ; désactivable dans ⚙ ; désactivée automatiquement au-delà de 1500 pages hiérarchiques.
 - Groupes de couleurs par nom ou tag ; forces ajustables ; animation de timeline ; sensible au thème.
 - Mises à jour automatiques (rafraîchissement toutes les 3 s).
 - Remplace le graphe natif (option activable).
